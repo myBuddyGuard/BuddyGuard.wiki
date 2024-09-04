@@ -180,5 +180,70 @@ import './';
 // 각 그룹내에서는 알파벳 순으로 정렬
 // 예를 들어, fs는 path보다 먼저 오고, React는 ReactDOM보다 먼저 옵니다.
 ```
+```js
+module.exports = {
+  root: true,
+  env: {
+    browser: true,
+    es2020: true,
+    node: true,
+  },
+  extends: [
+    'eslint:recommended',
+    'plugin:@typescript-eslint/recommended',
+    'plugin:react-hooks/recommended',
+    'plugin:storybook/recommended',
+    'plugin:import/recommended',
+    'plugin:prettier/recommended',
+  ],
+  ignorePatterns: ['dist'],
+  parser: '@typescript-eslint/parser',
+  plugins: ['react-refresh', 'import'],
+  rules: {
+    'prettier/prettier': ['error', { endOfLine: 'auto' }],
+    'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+    'import/order': [
+      'warn',
+      {
+        groups: ['builtin', 'external', 'internal', ['parent', 'sibling', 'index']],
+        pathGroups: [
+          {
+            pattern: 'react',
+            group: 'builtin',
+            position: 'before',
+          },
+          {
+            pattern: '@*/**',
+            group: 'internal',
+            position: 'after',
+          },
+        ],
+        alphabetize: { order: 'asc', caseInsensitive: true },
+        'newlines-between': 'always',
+      },
+    ],
+  },
+  overrides: [
+    {
+      files: ['vite.config.ts', 'vite.config.js'],
+      rules: {
+        'import/default': 'off',
+      },
+    },
+  ],
+  settings: {
+    'import/resolver': {
+      alias: {
+        map: [
+          ['@', './'],
+          ['@public', './public'],
+        ],
+        extensions: ['.js', '.jsx', '.ts', '.tsx', '.svg'],
+      },
+    },
+  },
+};
+
+```
 
 [참고 자료](https://www.jadru.com/eslint-920-is-not-ready)
