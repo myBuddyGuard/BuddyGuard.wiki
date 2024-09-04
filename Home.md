@@ -1,4 +1,4 @@
 Welcome to the BuddyGuard wiki!
 
 ## 🐸 FE
-- [ 초기 셋팅 정리 ](https://github.com/minjeongHEO/fe-eventloop/wiki/%5BEvent-Loop%5D-%EC%8B%A4%EC%88%98,-%EA%B3%A0%EB%AF%BC-%EC%82%AC%ED%95%AD,-%EA%B0%9C%EB%85%90-%EC%A0%95%EB%A6%AC-%F0%9F%93%93)
+- [ 초기 셋팅 정리 ](https://github.com/myBuddyGuard/BuddyGuard/wiki/%5BFE%5D-%EC%B4%88%EA%B8%B0-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%85%8B%ED%8C%85%ED%95%98%EA%B8%B0)
