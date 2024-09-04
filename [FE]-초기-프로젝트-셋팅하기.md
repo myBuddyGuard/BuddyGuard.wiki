@@ -64,6 +64,60 @@ https://eslint.org/chat/help to chat with the team.
 
 따라서, 문제가 계속 발생한다면 **ESLint를 8.x 버전으로 다운그레이드**하는 것이 좋습니다.
 
+
+### 🚨 VSCode 셋팅
+
+프로젝트 root경로에 `.vscode/settings.json` 생성하여 적용시킵니다.
+```json
+{
+    "editor.codeActionsOnSave": {
+        "source.fixAll.eslint": "explicit"
+    },
+    "eslint.workingDirectories": [{ "directory": "fe", "changeProcessCWD": true }],
+    "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"]
+}
+```
+`VSCode`의 설정에서 다음 항목들을 사용하는 이유는 **ESLint**를 올바르게 설정하고, 프로젝트의 코드 품질을 유지하며, **저장할 때 자동으로 코드를 수정**하기 위한 것입니다.
+
+#### 1. **`editor.codeActionsOnSave`**
+
+```json
+"editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+}
+```
+- **저장 시 자동 수정**: 이 설정은 **파일을 저장할 때 ESLint가 자동으로 코드를 수정**하도록 만듭니다. 코드 작성 후 저장 버튼을 누르기만 하면 ESLint에서 설정된 규칙에 따라 자동으로 문제를 해결합니다.
+- **명시적 수정 (`"explicit"`)**: `"explicit"` 옵션을 사용하면 **명시적으로 ESLint에 설정된 규칙들만 자동으로 수정**합니다. 즉, 추가적인 규칙을 자동으로 적용하는 것이 아니라, 프로젝트에서 설정한 규칙에만 따라 자동 수정이 이루어집니다.
+
+---
+
+#### 2. **`eslint.workingDirectories`**
+
+```json
+"eslint.workingDirectories": [{ "directory": "fe", "changeProcessCWD": true }]
+```
+- **작업 디렉토리 지정**: 이 설정은 ESLint가 검사할 **작업 디렉토리(working directory)**를 지정합니다. 이 경우 `fe` 폴더가 프로젝트의 주요 작업 디렉토리로 설정됩니다.
+- **CWD 변경 (`"changeProcessCWD": true`)**: `"changeProcessCWD": true`는 ESLint가 해당 디렉토리에서 **현재 작업 디렉토리(CWD)**를 변경하도록 하여, `fe` 폴더 내에서 ESLint가 제대로 동작하도록 합니다.(외부의 불필요한 파일은 건드리지 않도록 합니다.)
+
+---
+
+#### 3. **`eslint.validate`**
+
+```json
+"eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"]
+```
+
+- **파일 형식 지정**: 이 설정은 ESLint가 검사를 적용할 파일 형식을 지정합니다. 즉, ESLint가 어떤 파일 형식에서 linting(검사)을 수행할지를 명확히 합니다.
+- **지원되는 파일 형식**:
+  - `javascript`: 자바스크립트 파일 (`.js`)
+  - `javascriptreact`: 리액트의 자바스크립트 파일 (`.jsx`)
+  - `typescript`: 타입스크립트 파일 (`.ts`)
+  - `typescriptreact`: 리액트의 타입스크립트 파일 (`.tsx`)
+
+---
+
+![image](https://github.com/user-attachments/assets/e7b63ad9-97f5-4e55-9545-54292420db67)
+
 ### 🚨 특정 파일에서만 `import/default` 규칙 비활성화
 
 `No default export found in imported module "@vitejs/plugin-react".eslintimport/default` 오류는 `@vitejs/plugin-react`가 default export를 지원하지 않지만 ESLint가 default export를 요구하기 때문에 발생합니다. 
