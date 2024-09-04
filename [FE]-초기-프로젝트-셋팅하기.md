@@ -28,9 +28,8 @@
 
 ## **ESLint 설정하기**
 
-- ESLint Extension 확인
-
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/d66faf9d-7a58-48d4-8f02-1fa33fecb7c2/adb656ce-0cd0-44ee-8f3e-7dceb17dfe5c/image.png)
+### ESLint Extension 확인
+![image](https://github.com/user-attachments/assets/9dabc351-b7fd-4834-9352-c9063ce6abe6)
 
 ### 🚨 ESLint 버전 확인
 
@@ -126,3 +125,5 @@ import './';
 // 각 그룹내에서는 알파벳 순으로 정렬
 // 예를 들어, fs는 path보다 먼저 오고, React는 ReactDOM보다 먼저 옵니다.
 ```
+
+[참고 자료](https://www.jadru.com/eslint-920-is-not-ready)
