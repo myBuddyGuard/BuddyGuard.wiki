@@ -33,7 +33,8 @@
 
 ### 🚨 ESLint 버전 확인
 
-[버전 8.x 사용](https://www.jadru.com/eslint-920-is-not-ready)
+[버전 8.x 사용](https://www.jadru.com/eslint-920-is-not-ready)  
+
 ❌ `eslint.config.js`
 ✅ `.eslintrc.cjs`
 
