@@ -3,3 +3,26 @@
 ```shell
 pnpm dlx storybook@latest init
 ```
+
+
+```tsx
+import { Meta, StoryFn } from '@storybook/react';
+
+import FilteringButton from './FilteringButton';
+
+// Meta 정보를 설정하여 스토리북에서 해당 스토리의 제목과 컴포넌트를 연결
+export default {
+  title: 'Components/FilteringButton', // 스토리북에서 보여질 경로
+  component: FilteringButton, // 렌더링할 컴포넌트
+} as Meta;
+
+// 템플릿을 정의하여 스토리를 생성
+const Template: StoryFn<typeof FilteringButton> = () => <FilteringButton />;
+
+// 각 스토리 변형을 정의
+export const Default = Template.bind({});
+Default.args = {
+  // 여기에서 props를 정의하여 기본 필터링 버튼의 상태를 설정
+};
+
+```
