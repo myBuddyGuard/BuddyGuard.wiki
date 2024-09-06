@@ -30,6 +30,9 @@ Default.args = {
 
 ### ✨ 글로벌 스타일 지정
 https://storybook.js.org/recipes/styled-components
+```shell
+$ pnpm add -D @storybook/addon-styling
+```
 ```ts
 // main.ts
 import type { StorybookConfig } from '@storybook/react-vite';
@@ -46,7 +49,7 @@ export default config;
 
 ```
 ```ts
-//preview.ts
+// preview.ts
 import { GlobalStyles } from './../src/styles/globalStyles';
 import type { Preview } from '@storybook/react';
 import { withThemeFromJSXProvider } from '@storybook/addon-styling';
