@@ -26,3 +26,48 @@ Default.args = {
 };
 
 ```
+
+
+### ✨ 글로벌 스타일 지정
+https://storybook.js.org/recipes/styled-components
+```ts
+// main.ts
+import type { StorybookConfig } from '@storybook/react-vite';
+
+const config: StorybookConfig = {
+  stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
+  addons: [
+    ( ... 생략)
+    '@storybook/addon-styling'
+  ],
+  ( ... 생략)
+};
+export default config;
+
+```
+```ts
+//preview.ts
+import { GlobalStyles } from './../src/styles/globalStyles';
+import type { Preview } from '@storybook/react';
+import { withThemeFromJSXProvider } from '@storybook/addon-styling';
+
+const preview: Preview = {
+  parameters: {
+    controls: {
+      matchers: {
+        color: /(background|color)$/i,
+        date: /Date$/i,
+      },
+    },
+  },
+};
+
+export const decorators = [
+  withThemeFromJSXProvider({
+    GlobalStyles, //✨
+  }),
+];
+
+export default preview;
+
+```
