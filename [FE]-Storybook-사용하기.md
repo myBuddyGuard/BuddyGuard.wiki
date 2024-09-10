@@ -1,4 +1,4 @@
-### ⚙ 설치하기
+## ⚙ 설치하기
 [Storybook docs-install](https://storybook.js.org/docs/get-started/install)
 ```shell
 pnpm dlx storybook@latest init
@@ -28,7 +28,7 @@ Default.args = {
 ```
 
 
-### ✨ 글로벌 스타일 지정
+## ✨ 글로벌 스타일 지정
 https://storybook.js.org/recipes/styled-components
 ```shell
 $ pnpm add -D @storybook/addon-styling
@@ -76,5 +76,5 @@ export default preview;
 ```
 
 
-### 🌙 다크모드 셋팅
+## 🌙 다크모드 셋팅
 https://storybook.js.org/docs/essentials/toolbars-and-globals?renderer=vue#global-types-and-the-toolbar-annotation
