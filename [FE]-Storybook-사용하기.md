@@ -119,7 +119,6 @@ The component failed to render properly, likely due to a configuration issue in 
 3. Missing Environment Variables: Your Storybook may require specific environment variables to function as intended. You can set up custom environment variables as outlined in the Environment Variables documentation.
 ```
 
-[Storybook docs-toolbars-and-globals](https://storybook.js.org/docs/essentials/toolbars-and-globals?renderer=vue#global-types-and-the-toolbar-annotation)
 ### 💡 Storybook 전용 프로바이더 생성
 1) 스토리북 환경에서만 필요한 테마 설정을 제공하면서, 실제 애플리케이션의 ThemeProvider는 그대로 유지하기 위해서 `Storybook 전용 프로바이더`를 생성합니다.
 (useState, useEffect 로직 제거)
@@ -160,3 +159,6 @@ export const decorators = [
   ),
 ];
 ```
+
+
+[Storybook docs-toolbars-and-globals](https://storybook.js.org/docs/essentials/toolbars-and-globals?renderer=vue#global-types-and-the-toolbar-annotation)
