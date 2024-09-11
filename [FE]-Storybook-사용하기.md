@@ -15,13 +15,13 @@ export default {
   title: 'Components/FilteringButton', // 스토리북에서 보여질 경로
   component: FilteringButton, // 렌더링할 컴포넌트
   argTypes: {
-    // 여기에 컴포넌트의 props에 대한 컨트롤을 정의할 수 있습니다.
+    // 여기에 컴포넌트의 props에 대한 컨트롤을 정의
     // 예: onClick: { action: 'clicked' }
   },
 } as Meta<typeof FilteringButton>;
 
 // 템플릿을 정의하여 스토리를 생성
-// 이 템플릿은 FilteringButton 컴포넌트를 렌더링하며, 모든 props를 전달합니다.
+// 이 템플릿은 FilteringButton 컴포넌트를 렌더링하며, 모든 props를 전달
 const Template: StoryFn<typeof FilteringButton> = (args) => <FilteringButton {...args} />;
 
 // 기본 스토리 변형을 정의
@@ -41,7 +41,7 @@ Active.args = {
   // isActive: true,
 };
 
-// 필요에 따라 더 많은 변형을 추가할 수 있습니다.
+// 필요에 따라 더 많은 변형을 추가할 수 있다.
 ```
 
 
