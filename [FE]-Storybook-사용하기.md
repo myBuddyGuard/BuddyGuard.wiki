@@ -99,7 +99,9 @@ export default preview;
 - (2) [custom decorators 사용 방식](https://storybook.js.org/docs/writing-stories/decorators)
  
 💥 주의할 점
+
 `.storybook/preview.ts` ➡ `.storybook/preview.tsx` 변경한다.
+
 `import React from 'react';` 해준다.
 
 
