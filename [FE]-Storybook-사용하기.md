@@ -109,7 +109,7 @@ export default preview;
 ## 🌙 다크모드 셋팅
 
 ### 🚨 Provider Error
-다크모드+테마를 사용하려고 만든 [커스텀 ThemeProvider]()를 스토리북에도 동일하게 적용하고 싶어서
+다크모드+테마를 사용하려고 만든 [커스텀 ThemeProvider](https://github.com/myBuddyGuard/BuddyGuard/wiki/%5BFE%5D-%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C-%EA%B5%AC%ED%98%84:-ThemeProvider-vs-Context-API)를 스토리북에도 동일하게 적용하고 싶어서
 기존 main 과 동일하게 import하여 사용했는데 아래와 같은 에러가 발생했습니다.
 ```
 Cannot read properties of undefined (reading 'colorValues')
