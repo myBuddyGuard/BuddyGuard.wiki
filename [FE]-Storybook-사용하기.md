@@ -105,6 +105,7 @@ export default preview;
 `import React from 'react';` 해줍니다.
 
 
+<br> 
 
 ## 🌙 다크모드 셋팅
 
@@ -160,5 +161,25 @@ export const decorators = [
 ];
 ```
 
+### 툴바 적용
 
+![image](https://github.com/user-attachments/assets/94d00faf-efb6-4019-9c61-28bc54783c83)
+이런 식으로 확인해볼 수 있는 툴바를 넣으면 간편하게 테스트 해볼 수 있습니다.
 [Storybook docs-toolbars-and-globals](https://storybook.js.org/docs/essentials/toolbars-and-globals?renderer=vue#global-types-and-the-toolbar-annotation)
+```tsx
+// preview.tsx
+// ...
+export const globalTypes = {
+  theme: {
+    name: 'Theme',
+    description: 'Global theme for components',
+    defaultValue: 'light',
+    toolbar: {
+      title: 'Theme',
+      icon: 'circlehollow',
+      items: ['light', 'dark'],
+      dynamicTitle: true,
+    },
+  },
+};
+```
