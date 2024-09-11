@@ -48,7 +48,7 @@ Active.args = {
 ## ✨ 글로벌 스타일 지정
 (1)[addon-styling 사용 방식](https://storybook.js.org/recipes/styled-components), (2)[custom decorators 사용 방식](https://storybook.js.org/docs/writing-stories/decorators) 등이 있는데,  
 
-처음엔 (1)addon-styling 사용 방식을 사용했지만 다크모드적용으로 (2)custom decorators 사용 방식으로 변경하였다.
+처음엔 (1)addon-styling 사용 방식을 사용했지만 다크모드적용으로 (2)custom decorators 사용 방식으로 변경하였습니다.
 
 - (1) [addon-styling 사용 방식](https://storybook.js.org/recipes/styled-components)
 
@@ -100,11 +100,24 @@ export default preview;
  
 💥 주의할 점
 
-`.storybook/preview.ts` ➡ `.storybook/preview.tsx` 변경한다.
+`.storybook/preview.ts` ➡ `.storybook/preview.tsx` 변경해줘야 합니다.
 
-`import React from 'react';` 해준다.
+`import React from 'react';` 해줍니다.
 
 
 
 ## 🌙 다크모드 셋팅
+
+### 🚨 Provider Error
+다크모드+테마를 사용하려고 만든 [커스텀 ThemeProvider]()를 스토리북에도 동일하게 적용하고 싶어서
+기존 main 과 동일하게 import하여 사용했는데 아래와 같은 에러가 발생했습니다.
+```
+Cannot read properties of undefined (reading 'colorValues')
+The component failed to render properly, likely due to a configuration issue in Storybook. Here are some common causes and how you can address them:
+1. Missing Context/Providers: You can use decorators to supply specific contexts or providers, which are sometimes necessary for components to render correctly. For detailed instructions on using decorators, please visit the Decorators documentation.
+2. Misconfigured Webpack or Vite: Verify that Storybook picks up all necessary settings for loaders, plugins, and other relevant parameters. You can find step-by-step guides for configuring Webpack or Vite with Storybook.
+3. Missing Environment Variables: Your Storybook may require specific environment variables to function as intended. You can set up custom environment variables as outlined in the Environment Variables documentation.
+```
+
 [Storybook docs-toolbars-and-globals](https://storybook.js.org/docs/essentials/toolbars-and-globals?renderer=vue#global-types-and-the-toolbar-annotation)
+### 💡 Storybook 전용 프로바이더를 만들어줍니다.
