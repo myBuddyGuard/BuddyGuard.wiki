@@ -3,6 +3,8 @@
 ```shell
 pnpm dlx storybook@latest init
 ```
+<br>
+
 ## 📚 스토리 작성하기
 
 ```tsx
@@ -43,7 +45,7 @@ Active.args = {
 
 // 필요에 따라 더 많은 변형을 추가할 수 있다.
 ```
-
+<br>
 
 ## ✨ 글로벌 스타일 지정
 (1)[addon-styling 사용 방식](https://storybook.js.org/recipes/styled-components), (2)[custom decorators 사용 방식](https://storybook.js.org/docs/writing-stories/decorators) 등이 있는데,  
