@@ -50,7 +50,7 @@ Active.args = {
 
 처음엔 (1)addon-styling 사용 방식을 사용했지만 다크모드적용으로 (2)custom decorators 사용 방식으로 변경하였다.
 
-- (1) addon-styling 사용 방식
+- (1) [addon-styling 사용 방식](https://storybook.js.org/recipes/styled-components)
 
 ```shell
 $ pnpm add -D @storybook/addon-styling
@@ -96,9 +96,11 @@ export const decorators = [
 export default preview;
 
 ```
-- (2) custom decorators 사용 방식
-  
-
+- (2) [custom decorators 사용 방식](https://storybook.js.org/docs/writing-stories/decorators)
+ 
+💥 주의할 점
+`.storybook/preview.ts` ➡ `.storybook/preview.tsx` 변경한다.
+`import React from 'react';` 해준다.
 
 
 
