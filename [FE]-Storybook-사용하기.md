@@ -14,17 +14,34 @@ import FilteringButton from './FilteringButton';
 export default {
   title: 'Components/FilteringButton', // 스토리북에서 보여질 경로
   component: FilteringButton, // 렌더링할 컴포넌트
-} as Meta;
+  argTypes: {
+    // 여기에 컴포넌트의 props에 대한 컨트롤을 정의할 수 있습니다.
+    // 예: onClick: { action: 'clicked' }
+  },
+} as Meta<typeof FilteringButton>;
 
 // 템플릿을 정의하여 스토리를 생성
-const Template: StoryFn<typeof FilteringButton> = () => <FilteringButton />;
+// 이 템플릿은 FilteringButton 컴포넌트를 렌더링하며, 모든 props를 전달합니다.
+const Template: StoryFn<typeof FilteringButton> = (args) => <FilteringButton {...args} />;
 
-// 각 스토리 변형을 정의
+// 기본 스토리 변형을 정의
 export const Default = Template.bind({});
 Default.args = {
   // 여기에서 props를 정의하여 기본 필터링 버튼의 상태를 설정
+  // 예:
+  // label: '필터',
+  // isActive: false,
 };
 
+// 추가적인 스토리 변형을 정의 (예: 활성화된 상태의 필터링 버튼)
+export const Active = Template.bind({});
+Active.args = {
+  // 예:
+  // label: '필터 적용됨',
+  // isActive: true,
+};
+
+// 필요에 따라 더 많은 변형을 추가할 수 있습니다.
 ```
 
 
