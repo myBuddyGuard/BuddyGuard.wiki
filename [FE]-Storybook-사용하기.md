@@ -110,7 +110,7 @@ export default preview;
 
 ### 🚨 Provider Error
 다크모드+테마를 사용하려고 만든 [커스텀 ThemeProvider](https://github.com/myBuddyGuard/BuddyGuard/wiki/%5BFE%5D-%EB%8B%A4%ED%81%AC%EB%AA%A8%EB%93%9C-%EA%B5%AC%ED%98%84:-ThemeProvider-vs-Context-API)를 스토리북에도 동일하게 적용하고 싶어서
-기존 main 과 동일하게 import하여 사용했는데 아래와 같은 에러가 발생했습니다.
+기존 애플리케이션의 main 과 동일하게 import하여 사용했는데 아래와 같은 에러가 발생했습니다.
 ```
 Cannot read properties of undefined (reading 'colorValues')
 The component failed to render properly, likely due to a configuration issue in Storybook. Here are some common causes and how you can address them:
@@ -120,4 +120,20 @@ The component failed to render properly, likely due to a configuration issue in 
 ```
 
 [Storybook docs-toolbars-and-globals](https://storybook.js.org/docs/essentials/toolbars-and-globals?renderer=vue#global-types-and-the-toolbar-annotation)
-### 💡 Storybook 전용 프로바이더를 만들어줍니다.
+### 💡 Storybook 전용 프로바이더 생성
+1) 스토리북 환경에서만 필요한 테마 설정을 제공하면서, 실제 애플리케이션의 ThemeProvider는 그대로 유지하기 위해서 `Storybook 전용 프로바이더`를 생성합니다.
+
+2) `preview.tsx`파일을 수정하여 해당 프로바이더를 사용합니다.
+```tsx
+import { StorybookThemeProvider } from './StorybookThemeProvider';
+
+// ...
+export const decorators = [
+  (Story, context) => (
+    <StorybookThemeProvider isDarkMode={context.globals.theme === 'dark'}>
+      <GlobalStyles />
+      <Story />
+    </StorybookThemeProvider>
+  ),
+];
+```
