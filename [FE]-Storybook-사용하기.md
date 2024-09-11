@@ -46,7 +46,12 @@ Active.args = {
 
 
 ## ✨ 글로벌 스타일 지정
-https://storybook.js.org/recipes/styled-components
+(1)[addon-styling 사용 방식](https://storybook.js.org/recipes/styled-components), (2)[custom decorators 사용 방식](https://storybook.js.org/docs/writing-stories/decorators) 등이 있는데,  
+
+처음엔 (1)addon-styling 사용 방식을 사용했지만 다크모드적용으로 (2)custom decorators 사용 방식으로 변경하였다.
+
+- (1) addon-styling 사용 방식
+
 ```shell
 $ pnpm add -D @storybook/addon-styling
 ```
@@ -91,6 +96,10 @@ export const decorators = [
 export default preview;
 
 ```
+- (2) custom decorators 사용 방식
+  
+
+
 
 
 ## 🌙 다크모드 셋팅
