@@ -2,10 +2,11 @@ React 애플리케이션에서 다크모드를 구현하는 두 가지 주요 �
 
 
 ## `ThemeProvider` 선택 이유
-<br/>
-기존에는 다크모드를 사용하기 위해서 ContextAPI와 ContextProvider를 사용하여 다크모드를 전역적으로 관리해주는 식으로 사용하였습니다.  
+
+기존에는 다크모드를 사용하기 위해서 ContextAPI와 ContextProvider를 사용하여 다크모드를 전역적으로 관리해주는 식으로 사용하였습니다.
+
 하지만 이번 프로젝트에서 `styled-components의 ThemeProvider`를 선택한 주요 이유는 아래와 같습니다.
-<br/>
+
 1. **기존 코드와의 일관성**: `main.tsx`와 Storybook의 `preview.tsx`에서 이미 사용 중
 2. **코드 중복 방지**: 기존 `ThemeProvider`를 확장하여 사용 가능
 3. **중앙화된 테마 관리**: 컴포넌트들이 테마 정보에 쉽게 접근 가능
