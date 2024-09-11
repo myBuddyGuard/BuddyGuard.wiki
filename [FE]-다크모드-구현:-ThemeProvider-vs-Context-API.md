@@ -1,4 +1,4 @@
-React 애플리케이션에서 다크모드를 구현하는 두 가지 주요 방법인 `Context API`와 `styled-components의 ThemeProvider`를 비교 분석합니다.
+React 애플리케이션에서 다크모드를 구현하는 두 가지 주요 방법인 `Context API`와 `styled-components의 ThemeProvider`를 비교하여 정리해보겠습니다.
 
 
 ## `ThemeProvider` 선택 이유
