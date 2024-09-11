@@ -3,7 +3,7 @@
 ```shell
 pnpm dlx storybook@latest init
 ```
-
+## 📚 스토리 작성하기
 
 ```tsx
 import { Meta, StoryFn } from '@storybook/react';
