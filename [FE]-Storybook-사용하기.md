@@ -122,6 +122,7 @@ The component failed to render properly, likely due to a configuration issue in 
 [Storybook docs-toolbars-and-globals](https://storybook.js.org/docs/essentials/toolbars-and-globals?renderer=vue#global-types-and-the-toolbar-annotation)
 ### 💡 Storybook 전용 프로바이더 생성
 1) 스토리북 환경에서만 필요한 테마 설정을 제공하면서, 실제 애플리케이션의 ThemeProvider는 그대로 유지하기 위해서 `Storybook 전용 프로바이더`를 생성합니다.
+(useState, useEffect 로직 제거)
 ```tsx
 import React from 'react';
 import { ThemeProvider } from 'styled-components';
