@@ -20,7 +20,7 @@ const StyledSlideWrapper = styled.div`
 
 # CSS Positioning: `left` 와 `transform`
 
-CSS에서 요소를 정확히 중앙에 위치시키는 것은 때때로 직관적이지 않을 수 있습니다. 이 문서에서는 `left` 속성과 `transform` 속성을 사용하여 요소를 수평으로 정렬하는 방법을 설명합니다.
+`left` 속성과 `transform` 속성을 사용하여 요소를 수평으로 중앙에 위치시키는 방법을 정리해보겠습니다.
 
 ### 시각적 예시
 <img src="https://github.com/user-attachments/assets/7798a7c8-03e6-446e-89d6-8c492ddebe5f" width=550/>
