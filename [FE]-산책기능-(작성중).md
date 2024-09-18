@@ -18,7 +18,7 @@ const StyledSlideWrapper = styled.div`
 `;
 ```
 
-# CSS Positioning: `left` 와 `transform`
+## CSS Positioning: `left` 와 `transform`
 
 `left` 속성과 `transform` 속성을 사용하여 요소를 수평으로 중앙에 위치시키는 방법을 정리해보겠습니다.
 
