@@ -84,3 +84,92 @@ const StyledSlideWrapper = styled.div`
 
 이 방식을 사용하면 레이아웃 재계산(리플로우)을 최소화하면서 정확한 중앙 정렬을 달성할 수 있습니다.
 
+## 스톱워치 구현
+>스톱워치를 구현할 때 주의할 점은 React의 상태 업데이트와 비동기 로직의 상호작용입니다.  
+`StrictMode`로 인해 발생할 수 있는 문제도 고려해야 하며, 타이머의 중복 실행과 메모리 누수를 방지하는 코드 작성이 중요합니다
+
+#### 🚨 **1. `StrictMode`에서 타이머가 두 번 실행되는 문제**
+
+##### 문제 설명:
+React의 `StrictMode`는 개발 모드에서 컴포넌트를 두 번 렌더링함으로써 잠재적인 버그를 찾을 수 있게 해줍니다.  
+하지만 타이머(`setTimeout` 또는 `setInterval`)를 사용하는 경우, 타이머가 두 번 설정되어 시간이 두 배로 빠르게 흐르는 문제가 발생했습니다.
+
+##### 해결 방법:
+- **타이머 중복 방지**: 타이머가 이미 설정되어 있는지 확인하는 조건문 처리로, 중복으로 설정되지 않도록 `useRef`를 사용해 타이머 ID를 관리합니다.
+- **`useCallback`을 사용하여 함수 메모이제이션**: 타이머를 설정하는 함수(`startTimer` 등)를 `useCallback`으로 감싸 재정의되지 않게 하여 `useEffect`가 함수의 최신 버전을 참조할 수 있게 하였습니다.
+
+```tsx
+useEffect(() => {
+  if (status === 'start' && !timeoutRef.current) {
+    startTimer();
+  } else if (status === 'pause') {
+    stopTimer();
+  } else if (status === 'stop') {
+    stopTimer();
+    setTime(0);
+  }
+
+  return () => stopTimer(); // 컴포넌트 언마운트 시 타이머 정리
+}, [status]);
+```
+
+---
+
+#### **2. 상태 관리와 타이머 로직의 비동기성**
+
+##### 문제 설명:
+타이머의 상태를 `setTimeout`이나 `setInterval`로 관리할 때, 상태 업데이트가 비동기로 이루어지기 때문에 의도치 않게 여러 타이머가 실행될 수 있습니다.
+또한, 상태 업데이트가 즉시 반영되지 않아 시간이 두 배로 흐르거나 중지되지 않는 현상이 발생할 수 있습니다.
+
+##### 해결 방법:
+- **타이머 설정을 `useRef`로 관리**: 타이머의 ID를 `useRef`로 관리하여 매 렌더링 시 타이머 상태를 유지할 수 있게 합니다.
+- **상태 변경 시 타이머를 즉시 정리**: 타이머가 재설정되기 전에 `clearTimeout` 또는 `clearInterval`로 이전 타이머를 정리합니다.
+
+```tsx
+const startTimer = useCallback(() => {
+  timeoutRef.current = window.setTimeout(() => {
+    setTime((prev) => prev + 1);
+    startTimer();
+  }, 1000);
+}, []);
+```
+
+---
+
+#### **3. 시간 형식 변환 문제**
+
+##### 문제 설명:
+스톱워치에서 초 단위로 기록된 시간을 시, 분, 초 단위로 변환해야 할 때, 수동으로 이를 계산하는 로직이 번거로울 수 있습니다.
+
+##### 해결 방법:
+- **헬퍼 함수로 시간 변환 로직을 분리**: 시간 형식 변환을 헬퍼 함수로 분리하여 코드의 가독성을 높이고 재사용성을 증가시켰습니다.
+
+```tsx
+export function getTimeFormatString(time: number): string {
+  const hour = Math.floor(time / 3600).toString().padStart(2, '0');
+  const min = Math.floor((time % 3600) / 60).toString().padStart(2, '0');
+  const sec = (time % 60).toString().padStart(2, '0');
+
+  return `${hour}:${min}:${sec}`;
+}
+```
+
+---
+
+#### **4. 컴포넌트 언마운트 시 타이머 정리**
+
+##### 문제 설명:
+컴포넌트가 언마운트될 때, 타이머가 여전히 실행 중이라면 메모리 누수가 발생하거나 예기치 않은 동작이 일어날 수 있습니다.
+
+##### 해결 방법:
+- **`useEffect`에서 반환 함수로 타이머 정리**: `useEffect`에서 반환되는 함수로 타이머를 명시적으로 정리하여 컴포넌트가 언마운트될 때 타이머가 중지되도록 하였습니다.
+
+```tsx
+useEffect(() => {
+  return () => stopTimer(); // 컴포넌트 언마운트 시 타이머 정리
+}, []);
+```
+
+---
+
+
