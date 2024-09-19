@@ -89,6 +89,7 @@ const StyledSlideWrapper = styled.div`
 `StrictMode`로 인해 발생할 수 있는 문제도 고려해야 하며, 타이머의 중복 실행과 메모리 누수를 방지하는 코드 작성이 중요합니다
 
 #### 🚨 **1. `StrictMode`에서 타이머가 두 번 실행되는 문제**
+![stopwatch-issue](https://github.com/user-attachments/assets/3176e4f5-7007-4eb2-b80a-7220fb6fe069)
 
 - **문제 설명**
 React의 `StrictMode`는 개발 모드에서 컴포넌트를 두 번 렌더링함으로써 잠재적인 버그를 찾을 수 있게 해줍니다.  
