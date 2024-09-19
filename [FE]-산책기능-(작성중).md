@@ -88,7 +88,7 @@ const StyledSlideWrapper = styled.div`
 >스톱워치를 구현할 때 주의할 점은 React의 상태 업데이트와 비동기 로직의 상호작용입니다.  
 `StrictMode`로 인해 발생할 수 있는 문제도 고려해야 하며, 타이머의 중복 실행과 메모리 누수를 방지하는 코드 작성이 중요합니다
 
-#### 🚨 **1. `StrictMode`에서 타이머가 두 번 실행되는 문제**
+#### 🚨 **1. `StrictMode`로 인한 타이머 중복 실행 문제**
 ![stopwatch-issue](https://github.com/user-attachments/assets/3176e4f5-7007-4eb2-b80a-7220fb6fe069)
 
 - **문제 설명**
@@ -96,7 +96,7 @@ React의 `StrictMode`는 개발 모드에서 컴포넌트를 두 번 렌더링�
 하지만 타이머(`setTimeout` 또는 `setInterval`)를 사용하는 경우, 타이머가 두 번 설정되어 시간이 두 배로 빠르게 흐르는 문제가 발생했습니다.
 
 - **해결 방법**
-  - **타이머 중복 방지**: 타이머가 이미 설정되어 있는지 확인하는 조건문 처리로, 중복으로 설정되지 않도록 `useRef`를 사용해 타이머 ID를 관리합니다.
+  - **타이머 중복 방지**: `useRef`를 사용해 타이머 ID를 관리하고, 중복 설정을 방지하였습니다.
   - **`useCallback`을 사용하여 함수 메모이제이션**: 타이머를 설정하는 함수(`startTimer` 등)를 `useCallback`으로 감싸 재정의되지 않게 하여 `useEffect`가 함수의 최신 버전을 참조할 수 있게 하였습니다.
 
 ```tsx
@@ -112,11 +112,17 @@ useEffect(() => {
 
   return () => stopTimer(); // 컴포넌트 언마운트 시 타이머 정리
 }, [status]);
-```
 
+const startTimer = useCallback(() => {
+  timeoutRef.current = window.setTimeout(() => {
+    setTime(prev => prev + 1);
+    startTimer();
+  }, 1000);
+}, []);
+```
 ---
 
-#### **2. 상태 관리와 타이머 로직의 비동기성**
+#### **2. 상태 관리와 타이머 로직의 비동기성 문제**
 
 - **문제 설명**
 타이머의 상태를 `setTimeout`이나 `setInterval`로 관리할 때, 상태 업데이트가 비동기로 이루어지기 때문에 의도치 않게 여러 타이머가 실행될 수 있습니다.
@@ -124,16 +130,34 @@ useEffect(() => {
 
 - **해결 방법**
   - **타이머 설정을 `useRef`로 관리**: 타이머의 ID를 `useRef`로 관리하여 매 렌더링 시 타이머 상태를 유지할 수 있게 합니다.
-  - **상태 변경 시 타이머를 즉시 정리**: 타이머가 재설정되기 전에 `clearTimeout` 또는 `clearInterval`로 이전 타이머를 정리합니다.
+  - **상태 변경 시 타이머를 즉시 정리**: 타이머가 재설정되기 전에 `clearTimeout` 또는 `clearInterval`로 이전 타이머를 정리합니다. 
+timeoutRef.current 도 null처리를 해줘야 재시작시 startTimer()를 호출할 수 있습니다.
 
 ```tsx
-const startTimer = useCallback(() => {
-  timeoutRef.current = window.setTimeout(() => {
-    setTime((prev) => prev + 1);
-    startTimer();
-  }, 1000);
-}, []);
+useEffect(() => {
+    if (status === 'start' && !timeoutRef.current) {
+      startTimer();
+      return;
+    }
+
+    if (status === 'pause') {
+      stopTimer();
+      timeoutRef.current = null;
+      return;
+    }
+
+    if (status === 'stop') {
+      stopTimer();
+      setTime(0);
+      timeoutRef.current = null;
+    }
+
+    return () => stopTimer();
+  }, [status, startTimer, stopTimer]);
+
 ```
+![image](https://github.com/user-attachments/assets/e39d9adc-85f3-435c-a661-22545b8b78f5)
+startTimer, stopTimer를 의존성 배열에 추가해줘야합니다.
 
 ---
 
@@ -172,5 +196,4 @@ useEffect(() => {
 ```
 
 ---
-
 
