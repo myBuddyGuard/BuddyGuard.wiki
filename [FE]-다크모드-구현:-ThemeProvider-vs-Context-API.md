@@ -106,3 +106,5 @@ const MyComponent = () => {
 - **ThemeProvider**는 styled-components 프로젝트에서 테마 관리와 다크모드 구현에 더 특화되어 있으며, 사용이 간편하고 성능 최적화가 잘 되어 있습니다.
 - **Context API**는 더 범용적이고 유연한 상태 관리를 제공하지만, 테마 관리를 위해 추가적인 구현과 최적화 작업이 필요할 수 있습니다.
 - 현재 프로젝트 상황에서는 복잡한 상태 관리가 필요하지 않으며,`ThemeProvider`가 코드의 일관성, 성능, 유지보수 측면에서 더 적합하다고 판단했습니다!
+
+![view-color-issue](https://github.com/user-attachments/assets/c12bceb7-375d-43f9-aa40-d72107e8d3d0)
