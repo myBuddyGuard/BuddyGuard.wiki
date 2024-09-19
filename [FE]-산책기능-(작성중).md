@@ -1,8 +1,8 @@
-## 지도 구현하기
+## 🗺 지도 구현하기
 https://developer.mozilla.org/ko/docs/Web/API/Geolocation_API/Using_the_Geolocation_API
 
 
-## 터치 화면 스크롤
+## 📱 터치 화면 스크롤
 - `scroll-snap-type: x mandatory;`
   
 - `-webkit-overflow-scrolling: touch;`
@@ -18,7 +18,7 @@ const StyledSlideWrapper = styled.div`
 `;
 ```
 
-## CSS Positioning: `left` 와 `transform`
+## ✨ CSS Positioning: `left` 와 `transform`
 
 `left` 속성과 `transform` 속성을 사용하여 요소를 수평으로 중앙에 위치시키는 방법을 정리해보겠습니다.
 
@@ -84,7 +84,7 @@ const StyledSlideWrapper = styled.div`
 
 이 방식을 사용하면 레이아웃 재계산(리플로우)을 최소화하면서 정확한 중앙 정렬을 달성할 수 있습니다.
 
-## 스톱워치 구현
+## ⏱ 스톱워치 구현
 >스톱워치를 구현할 때 주의할 점은 React의 상태 업데이트와 비동기 로직의 상호작용입니다.  
 `StrictMode`로 인해 발생할 수 있는 문제도 고려해야 하며, 타이머의 중복 실행과 메모리 누수를 방지하는 코드 작성이 중요합니다
 
