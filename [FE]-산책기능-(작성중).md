@@ -196,4 +196,58 @@ useEffect(() => {
 ```
 
 ---
+## 📍 커스텀 오버레이 적용하기
 
+### 🚨 닫기 버튼이 제대로 실행되지 않을 때
+![image](https://github.com/user-attachments/assets/ddcc1783-1c8f-4bba-ae13-c4dc6b94cfac)
+
+#### 기존 방식 (`HTML 문자열 방식`에서의 문제점):
+
+기존 코드에서 `closeOverlay` 함수는 오버레이의 `content`에 포함된 HTML 문자열 내에서 `onclick` 속성으로 호출되었습니다.
+
+```ts
+const customContents = `
+  <div class="wrap">
+    <div class="close" onclick="closeOverlay()" title="닫기">
+      <img src=${closeIcon}>
+    </div>
+  </div>`;
+```
+
+- **문제**: 
+  - 이 방식에서 `closeOverlay` 함수는 HTML 문자열 내에서 호출되는데, 브라우저는 HTML 문자열로부터 해당 함수가 정의된 위치를 바로 찾지 못합니다. 그 이유는 **문자열로 작성된 함수는 전역 스코프에서 접근 가능해야** 하기 때문입니다.
+  - 그러나 `closeOverlay`는 `initMap` 함수 안에 지역적으로 정의된 함수였으므로, HTML 문자열 내에서 `onclick`으로는 함수에 접근할 수 없고, **ReferenceError: closeOverlay is not defined** 에러가 발생했습니다.
+
+- **문제 요약**:  
+  - HTML 문자열 방식으로 함수를 사용하려면 전역 스코프에 함수를 선언해야 합니다. 하지만, 이는 **네임스페이스 오염**과 다른 함수들과의 **충돌 가능성**을 높일 수 있습니다.
+
+#### 수정한 방식 (`DOM 요소 방식`에서의 차이점):
+
+수정된 코드에서는 `closeOverlay`를 HTML 문자열 내에서 직접 호출하지 않고, DOM 요소를 직접 생성한 후 **이벤트 리스너**를 추가했습니다.
+
+```ts
+const closeButton = document.createElement('img');
+closeButton.src = closeIcon;
+closeButton.style.cssText = 'width: 0.8rem; height: 0.8rem; margin-left: 0.2rem; cursor: pointer;';
+
+// 닫기 버튼에 클릭 이벤트를 추가
+closeButton.addEventListener('click', () => {
+  overlay.setMap(null); // 이벤트 리스너로 함수 실행
+});
+```
+
+- **차이점**:
+  - HTML 문자열 내에서 `onclick`으로 직접 호출하지 않고, DOM 요소를 **생성한 후** 해당 요소에 **이벤트 리스너**를 등록했습니다.
+  - 이 방식에서는 함수가 스코프 문제 없이 이벤트 리스너 내부에서 호출되므로, 함수 참조에 문제가 생기지 않습니다.
+
+### 정리:
+
+**변경된 점**은 **함수 참조 방식**입니다:
+1. 기존 방식에서는 HTML 문자열 내에서 `onclick="closeOverlay()"`처럼 함수 호출이 이루어졌습니다. 이때 전역 스코프에서 함수를 찾지 못해 에러가 발생했습니다.
+2. 수정된 방식에서는 DOM 요소를 생성한 후 `addEventListener`로 이벤트 리스너를 등록함으로써, 해당 함수가 스코프 내에서 정상적으로 호출될 수 있게 처리했습니다.
+
+### 결론:
+- **기존 방식**은 전역 스코프에서 함수 참조 문제로 인해 `closeOverlay`가 호출되지 않았습니다.
+- **수정 방식**은 DOM 요소에 직접 이벤트 리스너를 추가하여, 함수 참조와 스코프 문제를 해결하고 `closeOverlay` 함수가 정상적으로 실행되도록 처리한 방식입니다.
+
+따라서 함수 참조 방식의 차이로 인해, `closeOverlay` 함수가 정상적으로 실행되었습니다.
