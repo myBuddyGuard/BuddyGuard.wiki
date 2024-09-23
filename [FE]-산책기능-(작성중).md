@@ -252,6 +252,7 @@ closeButton.addEventListener('click', () => {
 
 따라서 함수 참조 방식의 차이로 인해, `closeOverlay` 함수가 정상적으로 실행되었습니다.
 
+<img src="https://github.com/user-attachments/assets/6dfab269-e558-41de-894e-ccc10db358d4" alt="closeOverlay실행" width=300>
 ---
 ## 📍 커스텀 오버레이 위치 정렬하기
 
