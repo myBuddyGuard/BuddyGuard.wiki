@@ -246,8 +246,92 @@ closeButton.addEventListener('click', () => {
 1. 기존 방식에서는 HTML 문자열 내에서 `onclick="closeOverlay()"`처럼 함수 호출이 이루어졌습니다. 이때 전역 스코프에서 함수를 찾지 못해 에러가 발생했습니다.
 2. 수정된 방식에서는 DOM 요소를 생성한 후 `addEventListener`로 이벤트 리스너를 등록함으로써, 해당 함수가 스코프 내에서 정상적으로 호출될 수 있게 처리했습니다.
 
-### 결론:
+<b>결론</b>
 - **기존 방식**은 전역 스코프에서 함수 참조 문제로 인해 `closeOverlay`가 호출되지 않았습니다.
 - **수정 방식**은 DOM 요소에 직접 이벤트 리스너를 추가하여, 함수 참조와 스코프 문제를 해결하고 `closeOverlay` 함수가 정상적으로 실행되도록 처리한 방식입니다.
 
 따라서 함수 참조 방식의 차이로 인해, `closeOverlay` 함수가 정상적으로 실행되었습니다.
+
+---
+## 📍 커스텀 오버레이 위치 정렬하기
+
+### 🛠 커스텀 오버레이의 `xAnchor`와 `yAnchor`로 위치 정렬하기
+
+**`kakao.maps.CustomOverlay`**에서 오버레이의 위치를 세밀하게 조정하려면 `xAnchor`와 `yAnchor`를 사용할 수 있습니다. 이 두 값은 **오버레이의 기준점**을 조정해, 오버레이가 마커나 지도 위에 어느 방향으로 배치될지 결정합니다.
+
+#### 1. **`xAnchor`와 `yAnchor`의 기본 개념**
+- **`xAnchor`**: 오버레이의 **가로축** 기준점입니다.
+  - `xAnchor: 0`이면, 오버레이의 **왼쪽 끝**이 마커의 좌표와 일치합니다.
+  - `xAnchor: 0.5`는 오버레이의 **가운데**가 마커와 일치하는 기본값입니다.
+  - `xAnchor: 1`이면, 오버레이의 **오른쪽 끝**이 마커와 일치합니다.
+  
+- **`yAnchor`**: 오버레이의 **세로축** 기준점입니다.
+  - `yAnchor: 0`이면, 오버레이의 **위쪽 끝**이 마커의 좌표와 일치합니다.
+  - `yAnchor: 0.5`는 오버레이의 **가운데**가 마커와 일치하는 기본값입니다.
+  - `yAnchor: 1`이면, 오버레이의 **아래쪽 끝**이 마커의 좌표와 일치합니다.
+  - `yAnchor`의 값이 1보다 크면 오버레이가 마커보다 더 위쪽에 위치하게 됩니다.
+
+#### 2. **[공식 문서 설명](https://apis.map.kakao.com/web/sample/roadviewCustomOverlay/)**
+공식 문서에 따르면, `xAnchor`와 `yAnchor`의 값에 따라 오버레이가 마커를 기준으로 어느 방향에 배치될지 조정할 수 있습니다.
+
+```js
+// 커스텀 오버레이를 생성합니다
+var mapCustomOverlay = new kakao.maps.CustomOverlay({
+    position: position,
+    content: content,
+    xAnchor: 0.5, // 커스텀 오버레이의 x축 위치입니다. 0.5가 기본값으로 가운데 정렬입니다.
+    yAnchor: 1.1  // 커스텀 오버레이의 y축 위치입니다. 1.1이면 마커의 위쪽에 위치하게 됩니다.
+});
+```
+
+#### 3. **적용 결과**
+![image](https://github.com/user-attachments/assets/07a984ef-76a6-4030-b237-f0d642563f1c)
+
+
+```ts
+// 마커 이미지 생성
+const imageSize = new kakao.maps.Size(65, 65);
+const imageOption = { offset: new kakao.maps.Point(27, 69) };
+const markerImage = new kakao.maps.MarkerImage(mapMarkerImage, imageSize, imageOption);
+
+// 마커 위치
+const markerPosition = new kakao.maps.LatLng(currentLocation[0], currentLocation[1]);
+
+const newMarker = new kakao.maps.Marker({
+  position: markerPosition,
+  image: markerImage,
+  map: mapInstance,
+});
+
+// 커스텀 오버레이 콘텐츠 생성
+const customContents = `
+  <div class="wrap" style="padding: 10px; background: white; border-radius: 10px;">
+    <div class="info">
+      <div class="title">커스텀 오버레이</div>
+      <div class="desc">설명 텍스트</div>
+    </div>
+  </div>
+`;
+
+// 커스텀 오버레이 생성
+const overlay = new kakao.maps.CustomOverlay({
+            content: customContents,
+            map: mapInstance,
+            position: newMarker.getPosition(),
+            xAnchor: 0,
+            yAnchor: 2,
+          });
+
+// 마커 클릭 시 오버레이 표시
+kakao.maps.event.addListener(newMarker, 'click', function () {
+  overlay.setMap(mapInstance);
+});
+```
+
+### 4. **커스텀 오버레이 위치 정렬 요약**
+![image](https://github.com/user-attachments/assets/4d512a49-7352-4065-91a3-bcd373feb270)
+
+
+- **`xAnchor`**: 오버레이의 **가로** 기준점으로, `0`일 때는 왼쪽 끝, `0.5`는 중앙, `1`은 오른쪽 끝이 기준점이 됩니다.
+- **`yAnchor`**: 오버레이의 **세로** 기준점으로, `0`일 때는 위쪽 끝, `0.5`는 중앙, `1`은 아래쪽 끝이 기준점이 됩니다. `1` 이상의 값은 마커 위로 더 이동합니다.
+- **목표**: 마커 위에 오버레이를 띄우고 싶다면, **`yAnchor`를 1보다 큰 값으로** 설정하면 됩니다.
