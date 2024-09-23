@@ -197,7 +197,7 @@ useEffect(() => {
 
 ---
 ## 📍 커스텀 오버레이 적용하기
-
+> [참조 공식 문서](https://apis.map.kakao.com/web/sample/removableCustomOverlay/)
 ### 🚨 닫기 버튼이 제대로 실행되지 않을 때
 ![image](https://github.com/user-attachments/assets/ddcc1783-1c8f-4bba-ae13-c4dc6b94cfac)
 
