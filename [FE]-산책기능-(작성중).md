@@ -336,3 +336,14 @@ kakao.maps.event.addListener(newMarker, 'click', function () {
 - **`xAnchor`**: 오버레이의 **가로** 기준점으로, `0`일 때는 왼쪽 끝, `0.5`는 중앙, `1`은 오른쪽 끝이 기준점이 됩니다.
 - **`yAnchor`**: 오버레이의 **세로** 기준점으로, `0`일 때는 위쪽 끝, `0.5`는 중앙, `1`은 아래쪽 끝이 기준점이 됩니다. `1` 이상의 값은 마커 위로 더 이동합니다.
 - **목표**: 마커 위에 오버레이를 띄우고 싶다면, **`yAnchor`를 1보다 큰 값으로** 설정하면 됩니다.
+
+----
+## 이미지 캡쳐하기
+![image](https://github.com/user-attachments/assets/cd2eb757-4eb1-4892-969c-fedaa0649334)
+![image](https://github.com/user-attachments/assets/459e5181-6fe9-4ca7-b02b-125f12cfb5ec)
+![image](https://github.com/user-attachments/assets/ed0d0a72-08bf-401f-b503-0f17d4b7b5a7)
+![image](https://github.com/user-attachments/assets/fd1ef4b1-b1ff-41ec-96b9-195e213c0062)
+
+
+
+
