@@ -1,7 +1,7 @@
 Welcome to the BuddyGuard wiki!
 
-## Swagger UI
-http://buddyguard.site:8080/swagger-ui/index.html
+## [Swagger UI](http://api.buddyguard.site/swagger-ui/index.html#/)
+
 
 ## 🐸 FE
 - [ 초기 셋팅 정리 ](https://github.com/myBuddyGuard/BuddyGuard/wiki/%5BFE%5D-%EC%B4%88%EA%B8%B0-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%85%8B%ED%8C%85%ED%95%98%EA%B8%B0)
