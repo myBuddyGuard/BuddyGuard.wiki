@@ -3,7 +3,7 @@
 - `pnpm`설치가 안되어있다면 설치 (v.9.9.0)*
     
     ```bash
-    $ npm install -g pnpm
+    $ npm install -g pnpm@9.9.0
     ```
     
 - 해당 경로에 하위폴더 생성없이 프로젝트 생성
